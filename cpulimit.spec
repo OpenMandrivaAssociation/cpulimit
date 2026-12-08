@@ -1,13 +1,13 @@
 %define _enable_debug_packages %{nil}
 %define debug_package %{nil}
-%define svnrel r35
-
 Name:		cpulimit
-Version:	1.1
-Release:	10
+Version:	3.2
+Release:	1
 Summary:	CPU Usage Limiter
-URL:		https://cpulimit.sourceforge.net/
-Source0:	cpulimit-%{version}.%{svnrel}.tar.gz
+URL:		https://github.com/opsengine/cpulimit
+# LimitCPU 3.2, the continuation of cpulimit. Debian snapshot of that release:
+# https://snapshot.debian.org/file/c5fb254a5d92d5f6941b0ee9ab82c6749c2617bd
+Source0:	cpulimit-%{version}.tar.gz
 License:	GPLv2+
 Group:		Monitoring
 
@@ -27,11 +27,10 @@ system load, dynamically and quickly.
 %make
 
 %install
-mkdir -p %{buildroot}%{_bindir}
-cp -p %{name} %{buildroot}%{_bindir}/%{name}
-
+%make install PREFIX=%{buildroot}%{_prefix}
 
 %files
-%doc README
+%doc README CHANGELOG
 %{_bindir}/%{name}
+%{_mandir}/man1/cpulimit.1*
 
